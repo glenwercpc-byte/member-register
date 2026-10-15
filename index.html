@@ -660,11 +660,19 @@
             <div class="lg:col-span-9 space-y-6">
                 <div id="form-container" class="section-card p-6 sm:p-8 transition-all duration-300">
                     <div class="space-y-6">
-                        <!-- 첫째 라인: 교인번호 / 성명 / 영문성함 / 직분 / 연락처 -->
-                        <div class="grid grid-cols-3 md:grid-cols-12 gap-4">
-                            <div class="col-span-1 md:col-span-2 space-y-1.5">
-                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">교인 번호 <span class="text-rose-500">*</span></label>
-                                <input id="input-id" maxlength="5" class="input-field w-full px-4 rounded-xl bg-slate-50 font-mono font-black text-indigo-600 text-sm uppercase" data-key="id" placeholder="00000" onfocus="clearWarning()">
+                        <!-- 첫째 라인: 교인번호 / 성별 / 성명 / 영문성함 / 직분 / 연락처 -->
+                        <div class="grid grid-cols-6 md:grid-cols-12 gap-4">
+                            <div class="col-span-1 md:col-span-1 space-y-1.5">
+                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">번호 <span class="text-rose-500">*</span></label>
+                                <input id="input-id" maxlength="6" class="input-field w-full px-4 rounded-xl bg-slate-50 font-mono font-black text-indigo-600 text-sm uppercase" data-key="id" placeholder="000000" onfocus="clearWarning()">
+                            </div>
+                            <div class="col-span-1 md:col-span-1 space-y-1.5">
+                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">성별</label>
+                                <select class="input-field w-full px-2 rounded-xl bg-slate-50 font-black text-slate-700 text-sm" data-key="gender">
+                                    <option value="">-</option>
+                                    <option value="남">남</option>
+                                    <option value="여">여</option>
+                                </select>
                             </div>
                             <div class="col-span-1 md:col-span-2 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">성명 <span class="text-rose-500">*</span></label>
@@ -676,9 +684,9 @@
                             </div>
                             <div class="col-span-1 md:col-span-2 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">직분</label>
-                                <input maxlength="5" class="input-field w-full px-4 rounded-xl bg-slate-50 font-black text-slate-700 text-sm" data-key="position" placeholder="성도 등">
+                                <input maxlength="10" class="input-field w-full px-4 rounded-xl bg-slate-50 font-black text-slate-700 text-sm" data-key="position" placeholder="성도 등">
                             </div>
-                            <div class="col-span-2 md:col-span-3 space-y-1.5">
+                            <div class="col-span-1 md:col-span-3 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">연락처</label>
                                 <input class="input-field w-full px-4 rounded-xl bg-slate-50 font-mono font-black text-sm" data-key="phone" placeholder="000-000-0000" maxlength="12">
                             </div>
