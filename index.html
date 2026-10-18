@@ -660,8 +660,8 @@
             <div class="lg:col-span-9 space-y-6">
                 <div id="form-container" class="section-card p-6 sm:p-8 transition-all duration-300">
                     <div class="space-y-6">
-                        <!-- 첫째 라인: 교인번호 / 성별 / 성명 / 영문성함 / 직분 / 연락처 -->
-                        <div class="grid grid-cols-6 md:grid-cols-12 gap-4">
+                        <!-- 라인 1 (모바일: 교인번호·성별·성명 / PC: 교인번호~연락처 전체) -->
+                        <div class="grid grid-cols-4 md:grid-cols-12 gap-4">
                             <div class="col-span-2 md:col-span-2 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">교인 번호 <span class="text-rose-500">*</span></label>
                                 <input id="input-id" maxlength="6" class="input-field w-full px-4 rounded-xl bg-slate-50 font-mono font-black text-indigo-600 text-sm uppercase" data-key="id" placeholder="000000" onfocus="clearWarning()">
@@ -678,17 +678,33 @@
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">성명 <span class="text-rose-500">*</span></label>
                                 <input id="input-name" maxlength="5" class="input-field w-full px-4 rounded-xl bg-slate-50 font-black text-sm text-slate-900" data-key="name" placeholder="홍길동">
                             </div>
-                            <div class="col-span-2 md:col-span-3 space-y-1.5">
+                            <div class="hidden md:block md:col-span-3 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">영문 성함</label>
                                 <input class="input-field w-full px-4 rounded-xl bg-slate-50 text-sm font-black" data-key="engName" placeholder="Gildong Hong">
                             </div>
-                            <div class="col-span-2 md:col-span-2 space-y-1.5">
+                            <div class="hidden md:block md:col-span-2 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">직분</label>
                                 <input maxlength="10" class="input-field w-full px-4 rounded-xl bg-slate-50 font-black text-slate-700 text-sm" data-key="position" placeholder="성도 등">
                             </div>
-                            <div class="col-span-2 md:col-span-2 space-y-1.5">
+                            <div class="hidden md:block md:col-span-2 space-y-1.5">
                                 <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">연락처</label>
                                 <input class="input-field w-full px-2 rounded-xl bg-slate-50 font-mono font-black text-sm" data-key="phone" placeholder="000-000-0000" maxlength="12">
+                            </div>
+                        </div>
+
+                        <!-- 라인 2 (모바일 전용): 영문성함 / 직분 / 연락처 -->
+                        <div class="grid grid-cols-3 md:hidden gap-4">
+                            <div class="col-span-1 space-y-1.5">
+                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">영문 성함</label>
+                                <input id="mobile-engName" class="input-field w-full px-2 rounded-xl bg-slate-50 text-sm font-black" placeholder="Gildong Hong" oninput="syncMobileField('engName',this.value)">
+                            </div>
+                            <div class="col-span-1 space-y-1.5">
+                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">직분</label>
+                                <input id="mobile-position" maxlength="10" class="input-field w-full px-2 rounded-xl bg-slate-50 font-black text-slate-700 text-sm" placeholder="성도 등" oninput="syncMobileField('position',this.value)">
+                            </div>
+                            <div class="col-span-1 space-y-1.5">
+                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">연락처</label>
+                                <input id="mobile-phone" class="input-field w-full px-2 rounded-xl bg-slate-50 font-mono font-black text-sm" placeholder="000-000-0000" maxlength="12" oninput="syncMobileField('phone',this.value)">
                             </div>
                         </div>
 
@@ -1329,10 +1345,30 @@ function fillFormData(record) {
     isNewMode = false; // 검색 후 불러오면 수정 모드
     originalName = String(record.name || '').trim(); // 원래 성명 저장
     autoGrowAllTextareas();
+    fillMobileFields(); // 모바일 전용 필드 동기화
+}
+
+// 모바일 전용 필드 → PC 숨김 필드에 동기화
+function syncMobileField(key, value) {
+    const el = document.querySelector(`[data-key="${key}"]`);
+    if (el) el.value = value;
+}
+
+// 모바일 전용 필드 채우기
+function fillMobileFields() {
+    ['engName','position','phone'].forEach(key => {
+        const src = document.querySelector(`[data-key="${key}"]`);
+        const mob = document.getElementById(`mobile-${key}`);
+        if (src && mob) mob.value = src.value;
+    });
 }
 
 function resetForm(isManual) {
     document.querySelectorAll('[data-key]').forEach(el => el.value = "");
+    ['engName','position','phone'].forEach(key => {
+        const mob = document.getElementById(`mobile-${key}`);
+        if (mob) mob.value = "";
+    });
     document.getElementById('search').value = "";
     currentPhoto = "";
     document.getElementById('photo-preview').src = PLACEHOLDER_SVG;
