@@ -767,7 +767,15 @@
                         <!-- Notes -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-50">
                             <div class="space-y-1.5">
-                                <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider ml-1">가족 관계 및 연락처</label>
+                                <div class="flex items-center justify-between ml-1 mr-1">
+                                    <label class="text-[11px] font-black text-slate-500 uppercase tracking-wider">가족 관계 및 연락처</label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                                        <input type="checkbox" id="longTermPatient-check" data-key="longTermPatient"
+                                            class="w-4 h-4 rounded accent-rose-500 cursor-pointer"
+                                            onchange="document.getElementById('longTermPatient-check').dataset.value = this.checked ? 'Y' : ''">
+                                        <span class="text-[11px] font-black text-rose-500 uppercase tracking-wider">장기 환우 여부</span>
+                                    </label>
+                                </div>
                                 <textarea class="input-field auto-grow w-full px-4 py-3 rounded-2xl bg-slate-50 resize-none text-sm font-black leading-relaxed overflow-hidden" data-key="notes" placeholder="가족 구성원 등 핵심 정보를 기록하세요." rows="3" oninput="autoGrowTextarea(this)"></textarea>
                             </div>
                             <div class="space-y-1.5">
@@ -1248,6 +1256,10 @@ async function saveData() {
     const formData = {};
     
     document.querySelectorAll('[data-key]').forEach(el => {
+        if (el.type === 'checkbox') {
+            formData[el.dataset.key] = el.checked ? 'Y' : '';
+            return;
+        }
         let val = el.value.trim();
         if (el.dataset.key === 'cellGroup') {
             // 텍스트 그대로 저장 (2-22 형식 등)
@@ -1319,6 +1331,10 @@ function searchData() {
 function fillFormData(record) {
     document.querySelectorAll('[data-key]').forEach(el => {
         let val = record[el.dataset.key] || "";
+        if (el.type === 'checkbox') {
+            el.checked = (String(val).trim().toUpperCase() === 'Y');
+            return;
+        }
         if (el.dataset.key === 'cellGroup') {
             const raw = String(val).trim();
             // ISO 날짜 형식(2026-02-22T...) → 원래 M-DD 형식으로 복원
@@ -1372,7 +1388,10 @@ function fillMobileFields() {
 }
 
 function resetForm(isManual) {
-    document.querySelectorAll('[data-key]').forEach(el => el.value = "");
+    document.querySelectorAll('[data-key]').forEach(el => {
+        if (el.type === 'checkbox') { el.checked = false; return; }
+        el.value = "";
+    });
     ['name','engName','position','phone'].forEach(key => {
         const mob = document.getElementById(`mobile-${key}`);
         if (mob) mob.value = "";
